@@ -14,8 +14,8 @@ Where $f(\vec x)$ is GENE or a GENE surrogate model made via interpolation. $\ve
 
 $$
 Exp(f(\vec{x})) = \int P(\vec x) f(\vec x) \ d\vec{x}
-
-
+$$
+$$
 Var(f(\vec{x})) = Exp(f(\vec x)^2) - Exp(f(\vec x))^2
 $$
 
