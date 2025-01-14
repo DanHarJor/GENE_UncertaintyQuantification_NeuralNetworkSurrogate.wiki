@@ -107,5 +107,36 @@ https://scikit-activeml.github.io/scikit-activeml-docs/latest/
 ### Dimensionally Reduction
 PCA, NN auto encoders can reduce the dimensionality of the input space to an intrinsically lower D space. Then the samples can be made in the low D space and mapped back to the original dimensionality for labelling. Since PCA is linear it would achieve something similar to dimensionally adaptive sparse grids that use first order Sobel indices. Non-linear methods such as autoencoders could potentially find lower intrinsic dimensionalities.
 
-# Comparison
-SparceSpACE:
+# Sampling Strategy Comparison
+It is important we use relevant metrics for comparison. If a strategy targets an accurate integral then it would be unfair to measure it's success based on direct model accuracy.
+## Dummy Function
+The maximum of many multivariate gaussian function can be used as the parent function to test the methods, it somewhat resembles GENE mode transitions.
+![image](https://github.com/user-attachments/assets/12c67540-5297-4f7f-99e1-f00562dacbf6)
+![image](https://github.com/user-attachments/assets/9ced65bb-5a19-499d-971e-94be3a592482)
+![image](https://github.com/user-attachments/assets/5cf63138-5ef0-4a16-b3bb-ca1831548602)
+![image](https://github.com/user-attachments/assets/51552a76-8d2b-4188-9954-91009b66b479)
+This can be altered for different numbers of dimensions and gaussians. We will stick to 2D for now so that the results are plottable. 
+
+SG++: Has the issue that the target function must smoothly go to 0 at the input boundaries.
+
+## SparceSpACE:
+I cannot find the dimension/spatially adaptive procedure Ionuts suspects should be here based on a conversation with the creator. 
+There are multiple options expressed in different tutorial files:
+### Tutorial.ipynb
+https://github.com/obersteiner/sparseSpACE/blob/master/ipynb/Tutorial.ipynb
+This file contains dimensionally and spatially adaptive methods but no hybrid methods. All the methods in this file are aiming for an accurate integration. 
+
+Spatially Adaptive Schemes in this tutorial:
+ - FixedScheme
+ - CellScheme
+ - SingleDimension
+
+### Grid_Tutorial.ipynb
+https://github.com/obersteiner/sparseSpACE/blob/master/ipynb/Grid_Tutorial.ipynb
+An influential hyperparameter seems to be the selection of the base grid. These are grids that are originally defined in the static case to provide various advantages when different assumptions are made. They can all also be used for the adaptive procedure. SparceSpACE allows a different grids for different dimensions. 
+
+### Extend_Split_Strategy_Tutorial.ipynb
+https://github.com/obersteiner/sparseSpACE/blob/master/ipynb/Extend_Split_Strategy_Tutorial.ipynb
+
+
+
