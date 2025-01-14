@@ -11,7 +11,7 @@ GENE is assumed to be perfect and not affected by numerical uncertainties or mis
 ## Expected value, Mean:
 
 $$
-E(f(\vec{x})) = \int f(\vec x) \, d\vec{x}
+E(f(\vec{x})) = \int f(\vec x) \ d\vec{x}
 $$
 
 Assuming 
