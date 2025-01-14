@@ -46,12 +46,12 @@ There are higher order sobel indices that take into account of more parameters a
 The difference between these is how you decide where to place the samples and when you have enough samples. 
 
 ## Doing UQ
-If one only cares about mean and variance one may stop generating samples once the integral of the surrogate model converges. Since the integral of the function is all that is required to compute the mean and variance the surrogate model doesn't need to accurately reproduce the function at every part of the space. It can smooth through some variations and provide an accurate integral over various parts of the space. The issue here is that an accurate integral isn't necessarily enough to compute the sobol indicies.
+If one only cares about mean and variance one may stop generating samples once the integral of the surrogate model converges. The integral of the function is all that is required to compute the mean and variance, so the surrogate model doesn't need to accurately reproduce the function at every part of the space, it can smooth through some variations and provide an accurate integral. The issue here is that an accurate integral isn't necessarily enough to compute the sobol indicies.
 
 There are sampling methods that aim to efficiently sample for an accurate integral **OR** accurate sobel indices, in terms of both location of samples and when to stop sampling.
 
 ## Making a surrogate model
-If one were to make an accurate surrogate model and be confident it was accurate then one could also be confident in the UQ information derived from it. Although getting an accurate surrogate model will inevitably require more parent model evaluations. Also determining is an accurate surrogate model typically involves a test data set (ie even more model evaluations). This is unnecessary if we are only interested in UQ information.
+If one were to make an accurate surrogate model and be confident it was accurate then one could also be confident in the UQ information derived from it. Although getting an accurate surrogate model will inevitably require more parent model evaluations. Also determining it is an accurate surrogate model typically involves a test data set (ie even more model evaluations). This is unnecessary if we are only interested in UQ information.
 
 There are sampling methods that aim to create an accurate surrogate model, both in terms of location of the samples and when to stop sampling. 
 
@@ -59,7 +59,7 @@ There are sampling methods that aim to create an accurate surrogate model, both 
 To perform black box UQ we need **a surrogate model** but it does not need to be an _accurate_ surrogate model. 
 
 ### The question is what sampling strategy do we use?
-I propose a hybrid approach. I suppose we select the location of the points that aims to achieve an accurate surrogate model but we stop sampling when the functions integral and sobel indicies have converged. This way we get over the need to select if we want mean/variance or sobel indices and by prioritising surrogate model accuracy we are prioritising both mean/variance and sobel indices equally. Yet we do not need an accurate surrogate model so we stop sampling early, when we have convergence on the quantities of interest.
+I propose a hybrid approach. I suppose we select the location of the points that aims to achieve an accurate surrogate model but we stop sampling when the functions integral and Sobel indices have converged. This way we get over the need to select if we want mean/variance or Sobel indices and by prioritising surrogate model accuracy we are prioritising both mean/variance and Sobel indices equally. Yet we do not need an accurate surrogate model so we stop sampling early, when we have convergence on the quantities of interest.
 
 ### Alternative Stopping Criteria:
 Alternative stopping criteria could derived with the surrogate model uncertainty. Various methods can be used to determine how certain a surrogate model is that it knows the true parent model value for a given input point. These could be used to determine its uncertainty about the integral of the function or its uncertainty of the sobel index value. This could potentially be used to determine when to stop sampling and could potentially require less samples than waiting to convergence.
@@ -81,10 +81,10 @@ We will deploy adaptive/active sampling strategies. This is when some samples ar
 ## Sparse Grids
 Like a full grid but with missing points. Designed for efficient sampling of a function given a goal and assumptions.  
 ### Static Grid
-No adaptivity. It was designed specifically for efficiently sampling points for an accurate integral given a smoothness assumption and that each input is intependent and equally important. 
+No adaptivity. It was designed specifically for efficiently sampling points for an accurate integral given a smoothness assumption and that each input is independent and equally important. 
 Tools: SG++, SparceSpACE, Ionut Farcas - Dimensionally Adaptive
 ### Dimensionally Adaptive
-The grid has higher resolutions along dimensions that have higher sobel indices ie sensitivities or importances. Can break the independence and equal importance assumption.
+The grid has higher resolutions along dimensions that have higher Sobel indices ie sensitivities or importances. Can break the independence and equal importance assumption.
 ### Locally Adaptive
 The grid has higher resolution in spatial regions of local features. Eg a bump in a otherwise flat space would have a higher density of grid points. Can potentially break the smoothness assumption (more difficult).
 
@@ -97,7 +97,7 @@ There are many methods trying to combine the two types of adaptivity. SparceSpAC
 ### Active Learning
 Usually done with random sampling rather than grids although grids can be used. Comparable to locally adaptive sparse grids. It begins with a pool of unlabelled data points. Most methods use some sort of surrogate model relative uncertainty and assess the uncertainty for each point in the pool. The point with the highest uncertainty is selected to be labelled by GENE.
 
-In non-stationary GPR the points with the lowest length-scale can be selected as these have the least smoothness an require more points for an accurate surrogate model.
+In non-stationary GPR the points with the lowest length-scale can be selected as these have the least smoothness and require more points for an accurate surrogate model.
 
 The points with the highest surrogate model gradient can be selected. High gradient indicates low smoothness and more points required for accuracy.  
 
@@ -106,3 +106,6 @@ https://scikit-activeml.github.io/scikit-activeml-docs/latest/
 
 ### Dimensionally Reduction
 PCA, NN auto encoders can reduce the dimensionality of the input space to an intrinsically lower D space. Then the samples can be made in the low D space and mapped back to the original dimensionality for labelling. Since PCA is linear it would achieve something similar to dimensionally adaptive sparse grids that use first order Sobel indices. Non-linear methods such as autoencoders could potentially find lower intrinsic dimensionalities.
+
+# Comparison
+SparceSpACE:
